@@ -1,0 +1,2950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="A cozy, romantic Christmas experience made just for Bubu (Ladorani & Rasmalai), counting down to Saturday, January 2, 2027." />
+  <meta name="theme-color" content="#24090f" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b0a12'/%3E%3Cpath d='M32 10l5.5 14.5L52 26l-11 9.5 3.3 14.5L32 42l-12.3 8 3.3-14.5-11-9.5 14.5-1.5z' fill='%23f6dfab'/%3E%3C/svg%3E" />
+  <title>Merry Christmas, My Ladorani ✨</title>
+  <style>
+    :root {
+      --bg-deep: #1b060b;
+      --bg-mid: #2b0a12;
+      --bg-wine: #3d0f1b;
+      --surface: rgba(48, 12, 21, 0.88);
+      --surface-solid: #320c16;
+      --surface-elevated: #42121f;
+      --pine-deep: #10241d;
+      --pine: #19382d;
+      --pine-light: #265242;
+      --gold-bright: #f6dfab;
+      --gold: #dfb361;
+      --gold-deep: #a97b2c;
+      --cream: #fbf2e1;
+      --cream-soft: #ebd7b8;
+      --muted: #c9ab88;
+      --rose: #e39aa5;
+      --border-gold: rgba(223, 179, 97, 0.34);
+      --border-gold-strong: rgba(246, 223, 171, 0.58);
+      --shadow-deep: 0 18px 46px rgba(6, 1, 3, 0.62);
+      --shadow-gold: 0 8px 26px rgba(223, 179, 97, 0.2);
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+      --font-sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --nav-height: 70px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-deep);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      position: relative;
+      background:
+        radial-gradient(ellipse 90% 52% at 50% -6%, rgba(114, 29, 44, 0.65) 0%, transparent 65%),
+        radial-gradient(circle at 12% 20%, rgba(28, 72, 56, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 88% 30%, rgba(28, 72, 56, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(92, 20, 34, 0.52) 0%, transparent 55%),
+        linear-gradient(175deg, #21070d 0%, #160509 48%, #1e080e 100%);
+      background-attachment: fixed;
+    }
+
+    /* Ambient Snow Canvas */
+    #snow-canvas, #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #snow-canvas { z-index: 1; }
+    #confetti-canvas { z-index: 100; }
+
+    /* Twinkling subtle fairy lights strip along top */
+    .fairy-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 18px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 10;
+      padding: 0 6px;
+    }
+    .fairy-lights::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(223, 179, 97, 0.28);
+    }
+    .bulb {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 2px;
+      background: var(--gold-bright);
+      box-shadow: 0 0 8px 2px rgba(246, 223, 171, 0.65);
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+    .bulb:nth-child(even) {
+      background: #ffd3b6;
+      box-shadow: 0 0 8px 2px rgba(255, 200, 150, 0.55);
+      animation-duration: 2.6s;
+      animation-delay: 0.9s;
+    }
+    .bulb:nth-child(3n) {
+      background: #ff9eb0;
+      box-shadow: 0 0 8px 2px rgba(227, 130, 150, 0.45);
+      animation-duration: 3.8s;
+      animation-delay: 1.5s;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    /* App shell */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 18px);
+    }
+
+    /* Top bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 18px 10px;
+      background: linear-gradient(180deg, rgba(27, 6, 11, 0.92) 0%, rgba(27, 6, 11, 0.62) 72%, transparent 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+    .brand-tag svg {
+      width: 14px;
+      height: 14px;
+      color: var(--gold);
+    }
+
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(50, 12, 22, 0.78);
+      color: var(--cream-soft);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .sound-btn:hover {
+      border-color: var(--border-gold-strong);
+      background: rgba(74, 18, 32, 0.9);
+    }
+    .sound-btn:active {
+      transform: scale(0.95);
+    }
+    .sound-btn.muted {
+      color: var(--muted);
+      opacity: 0.8;
+    }
+    .sound-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Views */
+    .views-container {
+      flex: 1;
+      padding: 4px 18px 16px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: panelFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography helpers */
+    .hero-block {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    h1.hero-title, h2.section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+    }
+    h1.hero-title {
+      font-size: clamp(26px, 7.2vw, 33px);
+    }
+    h2.section-title {
+      font-size: clamp(22px, 5.9vw, 29px);
+      text-wrap: balance;
+    }
+    .hero-subtitle {
+      margin: 8px auto 0;
+      max-width: 340px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--cream-soft);
+    }
+
+    /* Countdown chip */
+    .countdown-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(180deg, rgba(25, 56, 45, 0.72), rgba(16, 36, 29, 0.85));
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Primary & secondary buttons */
+    .btn-gold {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 244, 210, 0.65);
+      background: linear-gradient(135deg, #f3d896 0%, #d8a74e 52%, #b9832f 100%);
+      color: #26070f;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(185, 131, 47, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      overflow: hidden;
+    }
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.42) 50%, transparent 70%);
+      transform: translateX(-110%);
+      transition: transform 0.65s ease;
+    }
+    .btn-gold:hover::after {
+      transform: translateX(110%);
+    }
+    .btn-gold:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 12px 30px rgba(216, 167, 78, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    .btn-gold:active {
+      transform: scale(0.96);
+    }
+    .btn-gold:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(34, 9, 15, 0.72);
+      color: var(--cream-soft);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(66, 18, 31, 0.88);
+      border-color: var(--border-gold-strong);
+      color: var(--cream);
+    }
+    .btn-ghost:active {
+      transform: scale(0.96);
+    }
+
+    /* ================= TAB 1: SNOW GLOBE ================= */
+    .globe-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .globe-wrapper {
+      position: relative;
+      width: min(258px, 68vw);
+      aspect-ratio: 1 / 1.12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .globe-halo {
+      position: absolute;
+      top: 4%;
+      left: 50%;
+      width: 92%;
+      height: 78%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(223, 179, 97, 0.24) 0%, rgba(168, 52, 72, 0.14) 44%, transparent 72%);
+      filter: blur(10px);
+      pointer-events: none;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .globe-wrapper.shaking {
+      animation: globeShake 0.68s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+    .globe-wrapper.shaking .globe-halo {
+      transform: translateX(-50%) scale(1.12);
+      opacity: 1;
+    }
+
+    @keyframes globeShake {
+      0%, 100% { transform: rotate(0deg) translateX(0); }
+      15% { transform: rotate(-6deg) translateX(-8px); }
+      32% { transform: rotate(5.5deg) translateX(8px); }
+      48% { transform: rotate(-4deg) translateX(-5px); }
+      65% { transform: rotate(3.2deg) translateX(4px); }
+      82% { transform: rotate(-1.5deg) translateX(-2px); }
+    }
+
+    .globe-dome {
+      position: relative;
+      width: 88%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 24%, #244841 0%, #142a2c 48%, #1d0c16 95%);
+      border: 3px solid rgba(246, 223, 171, 0.48);
+      box-shadow:
+        inset 0 -22px 34px rgba(10, 4, 8, 0.62),
+        inset 0 14px 28px rgba(246, 223, 171, 0.18),
+        0 20px 44px rgba(0, 0, 0, 0.56),
+        0 0 28px rgba(223, 179, 97, 0.16);
+      z-index: 2;
+    }
+
+    .globe-scene-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    #globe-snow-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Curved glass reflection overlay */
+    .globe-glass-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 30% 18% at 28% 20%, rgba(255, 250, 240, 0.45) 0%, transparent 70%),
+        radial-gradient(ellipse 14% 8% at 22% 31%, rgba(255, 250, 240, 0.25) 0%, transparent 70%),
+        radial-gradient(circle at 72% 76%, rgba(223, 179, 97, 0.15) 0%, transparent 50%);
+    }
+
+    /* Ornate wooden & gold pedestal base */
+    .globe-base {
+      position: relative;
+      z-index: 3;
+      width: 72%;
+      margin-top: -12%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+    .base-collar {
+      width: 78%;
+      height: 14px;
+      border-radius: 50% / 60%;
+      background: linear-gradient(90deg, #8b601f 0%, #f3d896 34%, #d3a24a 60%, #7d5419 100%);
+      border: 1px solid rgba(255, 243, 214, 0.45);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+      z-index: 2;
+    }
+    .base-body {
+      position: relative;
+      width: 96%;
+      height: 50px;
+      margin-top: -5px;
+      border-radius: 14px 14px 20px 20px / 18px 18px 12px 12px;
+      background: linear-gradient(90deg, #270910 0%, #561624 28%, #6d1d2f 50%, #49121e 76%, #24080e 100%);
+      border: 1.5px solid rgba(223, 179, 97, 0.45);
+      box-shadow:
+        0 14px 24px rgba(0, 0, 0, 0.65),
+        inset 0 2px 6px rgba(246, 223, 171, 0.2),
+        inset 0 -8px 14px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .base-plaque {
+      padding: 4px 14px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f3d896 0%, #ce9c43 55%, #9f7024 100%);
+      border: 1px solid rgba(255, 248, 226, 0.72);
+      color: #2b0a12;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      white-space: nowrap;
+    }
+    .base-foot {
+      width: 108%;
+      height: 11px;
+      margin-top: -3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1b0509 0%, #3d0f1b 45%, #160408 100%);
+      border-top: 1px solid rgba(223, 179, 97, 0.32);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.75);
+    }
+
+    .globe-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .globe-hint {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .memory-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .memory-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(223, 179, 97, 0.25);
+      border: 1px solid rgba(223, 179, 97, 0.45);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .memory-dot.active {
+      background: var(--gold-bright);
+      transform: scale(1.25);
+      box-shadow: 0 0 10px rgba(246, 223, 171, 0.55);
+    }
+
+    /* Quick teaser row below globe */
+    .quick-note-preview {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(56, 15, 25, 0.78), rgba(28, 9, 14, 0.88));
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.16s ease;
+    }
+    .quick-note-preview:hover {
+      border-color: var(--border-gold-strong);
+      transform: translateY(-1px);
+    }
+    .quick-note-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(25, 56, 45, 0.85);
+      border: 1px solid rgba(223, 179, 97, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .quick-note-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .quick-note-label {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .quick-note-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--cream);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .quick-note-arrow {
+      color: var(--gold);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ================= TAB 2: GIFTS ================= */
+    .gift-progress {
+      margin: 14px auto 18px;
+      max-width: 300px;
+      text-align: center;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--cream-soft);
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(223, 179, 97, 0.25);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b9832f, #f3d896);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .gift-card {
+      position: relative;
+      border-radius: 18px;
+      padding: 18px 12px 14px;
+      min-height: 158px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, rgba(58, 16, 26, 0.85), rgba(26, 7, 12, 0.92));
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+    }
+    .gift-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-gold-strong);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5), var(--shadow-gold);
+    }
+    .gift-card:active {
+      transform: scale(0.96);
+    }
+    .gift-card.golden-card {
+      background: linear-gradient(155deg, rgba(84, 53, 18, 0.85), rgba(44, 14, 21, 0.95));
+      border-color: rgba(246, 223, 171, 0.55);
+    }
+    .gift-card.unwrapping .gift-box-lid {
+      animation: lidPop 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .gift-card.unwrapping {
+      animation: cardBurst 0.58s ease;
+    }
+    @keyframes lidPop {
+      0% { transform: translateY(0) rotate(0deg); }
+      35% { transform: translateY(-22px) rotate(-14deg) scale(1.06); }
+      100% { transform: translateY(-48px) rotate(-28deg) scale(0.85); opacity: 0; }
+    }
+    @keyframes cardBurst {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* CSS Gift Box Illustration */
+    .gift-box {
+      position: relative;
+      width: 78px;
+      height: 70px;
+      margin: 8px 0 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .gift-bow {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 18px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .gift-bow::before,
+    .gift-bow::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 21px;
+      height: 15px;
+      border-radius: 50% 50% 20% 50%;
+      border: 4px solid var(--ribbon-color, #e9c472);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .gift-bow::before { left: 1px; transform: rotate(-18deg); }
+    .gift-bow::after { right: 1px; border-radius: 50% 50% 50% 20%; transform: rotate(18deg); }
+
+    .gift-box-lid {
+      position: relative;
+      width: 82px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--box-color, #841e32);
+      border: 1px solid rgba(255, 245, 220, 0.28);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      z-index: 2;
+      transition: transform 0.3s ease;
+    }
+    .gift-box-lid::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 14px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--ribbon-deep, #b88732), var(--ribbon-color, #f3d896), var(--ribbon-deep, #b88732));
+    }
+
+    .gift-box-body {
+      position: relative;
+      width: 72px;
+      height: 46px;
+      margin-top: -1px;
+      border-radius: 0 0 8px 8px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.06)), var(--box-color, #841e32);
+      border: 1px solid rgba(255, 245, 220, 0.2);
+      border-top: none;
+      box-shadow: inset 0 6px 10px rgba(0, 0, 0, 0.25);
+    }
+    .gift-box-body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 14px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--ribbon-deep, #b88732), var(--ribbon-color, #f3d896), var(--ribbon-deep, #b88732));
+    }
+    .gift-box-body::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 11px;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, var(--ribbon-deep, #b88732), var(--ribbon-color, #f3d896), var(--ribbon-deep, #b88732));
+      opacity: 0.92;
+    }
+
+    .gift-card.opened .gift-box {
+      opacity: 0.35;
+      transform: scale(0.75);
+      margin: 0 0 4px;
+    }
+    .gift-opened-emoji {
+      display: none;
+      font-size: 32px;
+      line-height: 1;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 4px 10px rgba(223, 179, 97, 0.35));
+    }
+    .gift-card.opened .gift-box {
+      display: none;
+    }
+    .gift-card.opened .gift-opened-emoji {
+      display: block;
+    }
+
+    .gift-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .gift-status {
+      font-size: 12px;
+      color: var(--cream-soft);
+      text-align: center;
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+    .gift-badge {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(25, 66, 51, 0.95);
+      color: var(--gold-bright);
+      border: 1px solid rgba(246, 223, 171, 0.45);
+      display: none;
+    }
+    .gift-card.opened .gift-badge {
+      display: inline-block;
+    }
+    .rewrap-wrap {
+      text-align: center;
+      margin-top: 16px;
+    }
+    .rewrap-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .rewrap-link:hover { color: var(--gold-bright); }
+
+    /* ================= TAB 3: NICE LIST QUIZ ================= */
+    .quiz-card {
+      margin-top: 14px;
+      padding: 22px 18px;
+      border-radius: 22px;
+      background: linear-gradient(165deg, rgba(56, 15, 25, 0.9), rgba(26, 7, 12, 0.94));
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-deep);
+    }
+
+    .quiz-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .quiz-step-pill {
+      height: 6px;
+      width: 38px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      transition: background 0.3s ease, width 0.3s ease;
+    }
+    .quiz-step-pill.active {
+      background: var(--gold-bright);
+      width: 52px;
+      box-shadow: 0 0 10px rgba(246, 223, 171, 0.45);
+    }
+    .quiz-step-pill.done {
+      background: var(--gold-deep);
+    }
+
+    .quiz-q-counter {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .quiz-question {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      line-height: 1.3;
+      color: var(--cream);
+      text-align: center;
+      margin: 0 0 18px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(223, 179, 97, 0.28);
+      background: rgba(255, 245, 230, 0.05);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: rgba(223, 179, 97, 0.12);
+      border-color: var(--border-gold-strong);
+    }
+    .quiz-opt:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .quiz-opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(223, 179, 97, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+    .quiz-opt.correct {
+      background: linear-gradient(135deg, rgba(25, 76, 56, 0.9), rgba(18, 52, 39, 0.95));
+      border-color: #f3d896;
+      color: #fff6e3;
+      box-shadow: 0 6px 18px rgba(25, 76, 56, 0.45);
+    }
+    .quiz-opt.correct .quiz-opt-letter {
+      background: var(--gold-bright);
+      color: #163026;
+      border-color: var(--gold-bright);
+    }
+    .quiz-opt.tease {
+      background: rgba(145, 38, 58, 0.35);
+      border-color: rgba(227, 154, 165, 0.55);
+      animation: gentleShake 0.35s ease;
+    }
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .quiz-feedback {
+      margin-top: 15px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; animation: panelFadeIn 0.25s ease; }
+    .quiz-feedback.good {
+      background: rgba(25, 76, 56, 0.6);
+      border: 1px solid rgba(243, 216, 150, 0.45);
+      color: var(--gold-bright);
+    }
+    .quiz-feedback.hint {
+      background: rgba(122, 30, 48, 0.48);
+      border: 1px solid rgba(227, 154, 165, 0.4);
+      color: #ffdce2;
+    }
+
+    .quiz-next-wrap {
+      margin-top: 16px;
+      text-align: center;
+      display: none;
+    }
+    .quiz-next-wrap.show { display: block; }
+
+    /* VIP Certificate */
+    .certificate-wrap {
+      display: none;
+      margin-top: 12px;
+      animation: certReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .certificate-wrap.show { display: block; }
+    @keyframes certReveal {
+      from { opacity: 0; transform: scale(0.92) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .certificate {
+      position: relative;
+      padding: 26px 20px 24px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 248, 228, 0.96), #f3e4c4 65%, #e5cda0 100%);
+      color: #361019;
+      text-align: center;
+      border: 3px solid #b5842e;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.58),
+        inset 0 0 0 6px #f3e4c4,
+        inset 0 0 0 7.5px rgba(139, 96, 31, 0.55);
+    }
+    .cert-seal {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cert-dept {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7c4d19;
+      margin-bottom: 6px;
+    }
+    .cert-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.18;
+      color: #460e1c;
+      margin: 0 0 12px;
+    }
+    .cert-presented {
+      font-size: 12px;
+      font-style: italic;
+      color: #6b4125;
+      margin-bottom: 4px;
+    }
+    .cert-name {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: #21070d;
+      padding: 6px 10px;
+      border-bottom: 1.5px solid rgba(139, 96, 31, 0.5);
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .cert-note {
+      font-size: 14px;
+      line-height: 1.48;
+      color: #3d1820;
+      max-width: 310px;
+      margin: 0 auto 16px;
+    }
+    .cert-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(139, 96, 31, 0.45);
+      font-size: 12px;
+      font-weight: 600;
+      color: #5a2a1e;
+      gap: 8px;
+    }
+    .cert-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    /* ================= TAB 4: DATE SPINNER ================= */
+    .date-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(122, 24, 42, 0.88), rgba(66, 13, 24, 0.94));
+      border: 1px solid rgba(246, 223, 171, 0.55);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-wrap: balance;
+    }
+
+    .wheel-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .wheel-container {
+      position: relative;
+      width: min(334px, 86vw);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -19px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      width: 32px;
+      height: 36px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+      transform-origin: 50% 18%;
+      transition: transform 0.08s ease;
+    }
+    .wheel-pointer.tick {
+      transform: translateX(-50%) rotate(-16deg);
+    }
+
+    #wheel-canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.62));
+    }
+
+    .wheel-center-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 3px solid #fff2cf;
+      background: linear-gradient(135deg, #f3d896 0%, #cf9d42 52%, #8e611c 100%);
+      color: #26070f;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 2px 4px rgba(255, 255, 255, 0.65);
+      z-index: 5;
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+    .wheel-center-btn:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+    .wheel-center-btn:active:not(:disabled) {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+    .wheel-center-btn:disabled {
+      cursor: wait;
+    }
+
+    .spin-action {
+      margin-top: 18px;
+      width: 100%;
+      max-width: 260px;
+    }
+
+    .locked-pick-card {
+      width: 100%;
+      margin-top: 16px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(64, 16, 28, 0.9), rgba(26, 8, 13, 0.95));
+      border: 1px solid var(--border-gold-strong);
+      display: none;
+    }
+    .locked-pick-card.show { display: block; animation: panelFadeIn 0.3s ease; }
+    .locked-pick-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .locked-pick-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--cream);
+      margin: 0 0 6px;
+    }
+    .locked-pick-desc {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--cream-soft);
+      margin: 0;
+    }
+
+    /* ================= BOTTOM NAVIGATION ================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      z-index: 40;
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(180deg, rgba(24, 6, 11, 0.88) 0%, rgba(18, 4, 8, 0.97) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(223, 179, 97, 0.28);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 4px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.14s ease;
+    }
+    .nav-item svg {
+      width: 21px;
+      height: 21px;
+      transition: transform 0.2s ease;
+    }
+    .nav-item.active {
+      color: var(--gold-bright);
+      background: rgba(223, 179, 97, 0.14);
+      border-color: rgba(223, 179, 97, 0.34);
+    }
+    .nav-item.active svg {
+      transform: translateY(-1px);
+    }
+    .nav-item:active {
+      transform: scale(0.94);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 4px;
+      right: 16%;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #24070e;
+      font-size: 12px;
+      line-height: 17px;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .nav-badge.hidden { display: none; }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(11, 2, 5, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .modal-backdrop.show {
+      display: flex;
+      animation: fadeBg 0.24s ease;
+    }
+    @keyframes fadeBg {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      padding: 22px 20px 20px;
+      background: linear-gradient(170deg, #42111d 0%, #24070f 65%, #1d060c 100%);
+      border: 1.5px solid var(--border-gold-strong);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.72), 0 0 36px rgba(223, 179, 97, 0.14);
+      text-align: center;
+      animation: modalPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.9) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-close-x {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(223, 179, 97, 0.32);
+      background: rgba(24, 6, 11, 0.65);
+      color: var(--cream-soft);
+      font-size: 18px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .modal-close-x:hover {
+      border-color: var(--gold-bright);
+      color: var(--cream);
+    }
+
+    .memory-frame {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(246, 223, 171, 0.4);
+      background: linear-gradient(145deg, #163329 0%, #2a0c16 100%);
+      margin: 26px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.35);
+    }
+    .memory-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .modal-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      line-height: 1.22;
+      color: var(--cream);
+      margin: 0 0 10px;
+    }
+    .modal-text {
+      font-size: 15px;
+      line-height: 1.56;
+      color: var(--cream-soft);
+      margin: 0 0 18px;
+    }
+
+    .coupon-icon-ring {
+      width: 74px;
+      height: 74px;
+      margin: 4px auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(243, 216, 150, 0.25), rgba(25, 56, 45, 0.6));
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .coupon-ticket {
+      padding: 16px 14px;
+      border-radius: 14px;
+      border: 1.5px dashed rgba(246, 223, 171, 0.52);
+      background: rgba(16, 36, 29, 0.48);
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 18px);
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 120;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #173a2d;
+      border: 1px solid var(--gold-bright);
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 560px) {
+      .app-shell {
+        border-left: 1px solid rgba(223, 179, 97, 0.14);
+        border-right: 1px solid rgba(223, 179, 97, 0.14);
+        background: rgba(18, 4, 8, 0.22);
+      }
+      .bottom-nav {
+        border-left: 1px solid rgba(223, 179, 97, 0.2);
+        border-right: 1px solid rgba(223, 179, 97, 0.2);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient falling snow & confetti -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle twinkling fairy lights -->
+  <div class="fairy-lights" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-tag">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.3 6.9H21l-5.4 4 2.1 6.7L12 15.6 6.3 19.6l2.1-6.7L3 8.9h6.7z"/>
+        </svg>
+        <span>For Bubu &middot; Dec 25</span>
+      </div>
+      <button id="sound-toggle" class="sound-btn" type="button" aria-label="Toggle chime sounds" aria-pressed="true">
+        <svg id="sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <svg id="sound-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+        <span id="sound-label">Chimes On</span>
+      </button>
+    </header>
+
+    <main class="views-container">
+      <!-- ==================== TAB 1: SNOW GLOBE ==================== -->
+      <section id="tab-globe" class="tab-panel active" aria-label="Snow Globe">
+        <div class="hero-block">
+          <span class="eyebrow">Christmas 2026 &middot; Made with Love</span>
+          <h1 class="hero-title">Merry Christmas, My Ladorani ✨</h1>
+          <p class="hero-subtitle">A little corner of the internet made just for my sweetest Rasmalai.</p>
+          <div id="jan2-countdown" class="countdown-chip">⏳ Counting down to Jan 2, 2027</div>
+        </div>
+
+        <div class="globe-stage">
+          <div id="snow-globe" class="globe-wrapper" role="button" tabindex="0" aria-label="Tap to shake snow globe and reveal a romantic note">
+            <div class="globe-halo"></div>
+            <div class="globe-dome">
+              <!-- Bespoke Cozy Winter Scene SVG -->
+              <svg class="globe-scene-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.95"/>
+                    <stop offset="50%" stop-color="#f2cf7e" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#f2cf7e" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="snowHill1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fff8ea"/>
+                    <stop offset="100%" stop-color="#d8cbb8"/>
+                  </linearGradient>
+                  <linearGradient id="snowHill2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f3e6d0"/>
+                    <stop offset="100%" stop-color="#bda992"/>
+                  </linearGradient>
+                  <radialGradient id="winGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffe599"/>
+                    <stop offset="100%" stop-color="#e89a3c" stop-opacity="0.2"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Twinkling night sky stars -->
+                <g fill="#fdf0cb">
+                  <circle cx="62" cy="70" r="1.8" opacity="0.9"/>
+                  <circle cx="102" cy="48" r="1.4" opacity="0.7"/>
+                  <circle cx="152" cy="42" r="2.1" opacity="0.95"/>
+                  <circle cx="236" cy="84" r="1.5" opacity="0.8"/>
+                  <circle cx="218" cy="118" r="1.2" opacity="0.65"/>
+                  <circle cx="80" cy="112" r="1.4" opacity="0.7"/>
+                  <circle cx="128" cy="88" r="1.1" opacity="0.6"/>
+                  <circle cx="178" cy="100" r="1.3" opacity="0.75"/>
+                </g>
+
+                <!-- Crescent moon + glow -->
+                <circle cx="206" cy="68" r="34" fill="url(#moonGlow)"/>
+                <circle cx="206" cy="68" r="16" fill="#fff2c8"/>
+                <circle cx="213" cy="64" r="14" fill="#1e3c39"/>
+
+                <!-- Distant pine silhouettes -->
+                <g fill="#0e2620" opacity="0.75">
+                  <polygon points="48,195 66,142 84,195"/>
+                  <polygon points="215,196 235,146 255,196"/>
+                  <polygon points="238,200 258,158 278,200"/>
+                </g>
+
+                <!-- Back snowy hill -->
+                <path d="M0 212 Q78 175 162 198 T300 192 L300 300 L0 300 Z" fill="url(#snowHill2)"/>
+
+                <!-- Cozy lit cottage -->
+                <g transform="translate(56, 152)">
+                  <!-- Chimney & heart smoke -->
+                  <rect x="46" y="4" width="10" height="20" rx="2" fill="#4e1a24"/>
+                  <path d="M51 -2 C48 -6 44 -3 47 0 L51 3 L55 0 C58 -3 54 -6 51 -2 Z" fill="#fff1d6" opacity="0.65"/>
+                  <!-- Cottage body -->
+                  <rect x="8" y="24" width="56" height="36" rx="2" fill="#5e1d2a"/>
+                  <!-- Roof + snow cap -->
+                  <polygon points="0,26 36,2 72,26" fill="#3a1019"/>
+                  <path d="M-2 26 Q18 11 36 2 Q54 11 74 26 Q66 28 58 23 Q46 27 36 22 Q24 28 12 22 Q4 28 -2 26 Z" fill="#fff7e8"/>
+                  <!-- Door -->
+                  <rect x="30" y="38" width="12" height="22" rx="6" fill="#2b0c14"/>
+                  <circle cx="39" cy="50" r="1.3" fill="#f3d896"/>
+                  <!-- Glowing windows -->
+                  <circle cx="20" cy="40" r="12" fill="url(#winGlow)"/>
+                  <rect x="14" y="34" width="11" height="12" rx="2" fill="#ffd97d" stroke="#3a1019" stroke-width="1.5"/>
+                  <circle cx="52" cy="40" r="12" fill="url(#winGlow)"/>
+                  <rect x="47" y="34" width="11" height="12" rx="2" fill="#ffd97d" stroke="#3a1019" stroke-width="1.5"/>
+                </g>
+
+                <!-- Decorated Christmas Tree -->
+                <g transform="translate(194, 134)">
+                  <rect x="22" y="64" width="10" height="14" fill="#47281e"/>
+                  <polygon points="27,4 8,32 46,32" fill="#184735"/>
+                  <polygon points="27,20 4,50 50,50" fill="#153f2f"/>
+                  <polygon points="27,36 0,68 54,68" fill="#123628"/>
+                  <!-- Snow tips -->
+                  <path d="M16 21 Q27 14 38 21" stroke="#fff7e8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <path d="M10 38 Q27 30 44 38" stroke="#fff7e8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                  <!-- Tree star -->
+                  <polygon points="27,-4 29,2 35,2 30,6 32,12 27,8 22,12 24,6 19,2 25,2" fill="#f6dfab"/>
+                  <!-- Ornaments -->
+                  <circle cx="21" cy="28" r="2.6" fill="#d94e67"/>
+                  <circle cx="33" cy="39" r="2.6" fill="#f6dfab"/>
+                  <circle cx="17" cy="48" r="2.6" fill="#f3c677"/>
+                  <circle cx="38" cy="56" r="2.6" fill="#d94e67"/>
+                  <circle cx="24" cy="59" r="2.3" fill="#fff0c4"/>
+                  <!-- Tiny gifts beneath tree -->
+                  <rect x="8" y="68" width="11" height="9" rx="1.5" fill="#9c243a"/>
+                  <rect x="12.5" y="68" width="2" height="9" fill="#f6dfab"/>
+                  <rect x="35" y="69" width="12" height="8" rx="1.5" fill="#d4a147"/>
+                  <rect x="40" y="69" width="2" height="8" fill="#5b1423"/>
+                </g>
+
+                <!-- Front snowbank -->
+                <path d="M0 222 Q95 198 180 215 T300 210 L300 300 L0 300 Z" fill="url(#snowHill1)"/>
+
+                <!-- Couple silhouette holding hands with tiny floating heart -->
+                <g transform="translate(132, 168)">
+                  <!-- Floating warm heart -->
+                  <path d="M22 -2 C19 -7 12 -6 12 -1 C12 4 22 10 22 10 C22 10 32 4 32 -1 C32 -6 25 -7 22 -2 Z" fill="#e86f83"/>
+                  <!-- Him -->
+                  <circle cx="12" cy="20" r="6" fill="#2c0d16"/>
+                  <path d="M4 54 L6 30 Q12 26 18 30 L20 54 Z" fill="#2c0d16"/>
+                  <path d="M8 29 Q12 31 16 29" stroke="#dfb361" stroke-width="2" fill="none"/>
+                  <!-- Her (with cute winter scarf & flared coat) -->
+                  <circle cx="31" cy="23" r="5.5" fill="#2c0d16"/>
+                  <path d="M22 54 L25 32 Q31 28 37 32 L40 54 Z" fill="#6b1a2e"/>
+                  <path d="M27 31 Q31 33 35 31" stroke="#f6dfab" stroke-width="2.2" fill="none"/>
+                  <!-- Holding hands line -->
+                  <path d="M17 37 Q21.5 40 26 37" stroke="#2c0d16" stroke-width="3" stroke-linecap="round" fill="none"/>
+                </g>
+              </svg>
+
+              <!-- Internal Snowstorm Canvas -->
+              <canvas id="globe-snow-canvas"></canvas>
+              <div class="globe-glass-glare"></div>
+            </div>
+
+            <!-- Pedestal Base -->
+            <div class="globe-base">
+              <div class="base-collar"></div>
+              <div class="base-body">
+                <span class="base-plaque">Bubu &middot; Jan 2, 2027</span>
+              </div>
+              <div class="base-foot"></div>
+            </div>
+          </div>
+
+          <div class="globe-controls">
+            <button id="shake-btn" class="btn-gold" type="button">
+              <span>Shake Globe ✨</span>
+            </button>
+            <div class="globe-hint">Tap the globe to burst snow &amp; reveal your note</div>
+            <div id="memory-dots" class="memory-dots" aria-label="Memory note selector"></div>
+          </div>
+
+          <div id="quick-note-card" class="quick-note-preview" role="button" tabindex="0">
+            <div class="quick-note-icon" id="preview-icon">💌</div>
+            <div class="quick-note-body">
+              <div class="quick-note-label" id="preview-label">Note 1 of 4 &middot; Tap to read</div>
+              <div class="quick-note-title" id="preview-title">My Sweetest Rasmalai</div>
+            </div>
+            <div class="quick-note-arrow">&rsaquo;</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: GIFTS ==================== -->
+      <section id="tab-gifts" class="tab-panel" aria-label="Open Your Gifts">
+        <div class="hero-block">
+          <span class="eyebrow">Wrapped Just for You</span>
+          <h2 class="section-title">Open Your Gifts 🎁</h2>
+          <p class="hero-subtitle">Tap any box to unwrap a promise made exclusively for Bubu.</p>
+        </div>
+
+        <div class="gift-progress">
+          <div class="progress-meta">
+            <span id="gift-progress-text">0 of 6 unwrapped</span>
+            <span id="gift-progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="gift-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="gifts-grid" class="gifts-grid"></div>
+
+        <div class="rewrap-wrap" id="rewrap-wrap" style="display:none">
+          <button id="rewrap-btn" class="rewrap-link" type="button">Re-wrap all gifts to open again</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: NICE LIST QUIZ ==================== -->
+      <section id="tab-quiz" class="tab-panel" aria-label="Nice List Couple Quiz">
+        <div class="hero-block">
+          <span class="eyebrow">North Pole Official Audit</span>
+          <h2 class="section-title">Nice List Quiz 👑</h2>
+          <p class="hero-subtitle">Answer 3 crucial questions to unlock your VIP Christmas certificate.</p>
+        </div>
+
+        <div id="quiz-card" class="quiz-card">
+          <div id="quiz-steps" class="quiz-steps"></div>
+          <div id="quiz-counter" class="quiz-q-counter">Question 1 of 3</div>
+          <h3 id="quiz-question" class="quiz-question"></h3>
+          <div id="quiz-options" class="quiz-options"></div>
+          <div id="quiz-feedback" class="quiz-feedback"></div>
+          <div id="quiz-next-wrap" class="quiz-next-wrap">
+            <button id="quiz-next-btn" class="btn-gold" type="button">Next Question &rarr;</button>
+          </div>
+        </div>
+
+        <div id="certificate-wrap" class="certificate-wrap">
+          <div class="certificate">
+            <div class="cert-seal" aria-hidden="true">
+              <svg viewBox="0 0 80 80" width="64" height="64">
+                <circle cx="40" cy="40" r="36" fill="#8b1b2f" stroke="#d5a349" stroke-width="3"/>
+                <circle cx="40" cy="40" r="29" fill="none" stroke="#f6dfab" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <path d="M40 16l4 9.5 10.2.8-7.8 6.8 2.4 10-8.8-5.3-8.8 5.3 2.4-10-7.8-6.8 10.2-.8z" fill="#f6dfab"/>
+                <text x="40" y="56" text-anchor="middle" fill="#fff3d6" font-size="12" font-weight="700" font-family="Georgia, serif">VIP</text>
+              </svg>
+            </div>
+            <div class="cert-dept">North Pole Department of Romance</div>
+            <h3 class="cert-title">Official North Pole VIP Certificate</h3>
+            <div class="cert-presented">Proudly awarded to</div>
+            <div class="cert-name">Bubu (aka Ladorani &amp; Rasmalai)</div>
+            <p class="cert-note">Officially cleared for the Nice List (and the Naughty List on Jan 2, 2027).</p>
+            <div class="cert-meta-row">
+              <span>Issued: Dec 25, 2026</span>
+              <span>Jan 2, 2027 🔥</span>
+            </div>
+          </div>
+
+          <div class="cert-actions">
+            <button id="cert-to-spinner" class="btn-gold" type="button">Spin for Our Jan 2 Date 🔥</button>
+            <button id="quiz-retake-btn" class="btn-ghost" type="button">Take Quiz Again</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: DATE SPINNER ==================== -->
+      <section id="tab-date" class="tab-panel" aria-label="Jan 2, 2027 Date Spinner">
+        <div class="hero-block">
+          <span class="eyebrow">No Rules &middot; Just Us</span>
+          <h2 class="section-title">Spin for Our Jan 2, 2027 Date&nbsp;🔥</h2>
+          <div class="date-banner">Saturday, January 2, 2027 &mdash; No holding&nbsp;back.</div>
+        </div>
+
+        <div class="wheel-stage">
+          <div class="wheel-container">
+            <svg id="wheel-pointer" class="wheel-pointer" viewBox="0 0 36 44" aria-hidden="true">
+              <defs>
+                <linearGradient id="ptrGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fff0c4"/>
+                  <stop offset="55%" stop-color="#d8a74e"/>
+                  <stop offset="100%" stop-color="#8c5f18"/>
+                </linearGradient>
+              </defs>
+              <path d="M18 42 L4 14 A14 14 0 1 1 32 14 Z" fill="url(#ptrGold)" stroke="#3b0d17" stroke-width="2"/>
+              <circle cx="18" cy="14" r="5" fill="#4a101d" stroke="#fff0c4" stroke-width="1.5"/>
+            </svg>
+            <canvas id="wheel-canvas"></canvas>
+            <button id="wheel-center-btn" class="wheel-center-btn" type="button" aria-label="Spin the date wheel">SPIN</button>
+          </div>
+
+          <button id="spin-btn" class="btn-gold spin-action" type="button">Spin the Wheel 🔥</button>
+
+          <div id="locked-pick-card" class="locked-pick-card">
+            <div class="locked-pick-tag">Last Spin &middot; Saturday, Jan 2, 2027</div>
+            <h3 id="locked-pick-title" class="locked-pick-title"></h3>
+            <p id="locked-pick-desc" class="locked-pick-desc"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sleek Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="App navigation">
+      <button class="nav-item active" data-tab="tab-globe" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="10" r="7"/>
+          <path d="M7 19h10l-1-3H8l-1 3z"/>
+          <path d="M12 6v.01M9.5 9.5v.01M14.5 11v.01"/>
+        </svg>
+        <span>Globe</span>
+      </button>
+
+      <button class="nav-item" data-tab="tab-gifts" type="button">
+        <span id="gifts-badge" class="nav-badge">6</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="8" width="18" height="4" rx="1"/>
+          <path d="M12 8v13"/>
+          <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+          <path d="M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 12 8 12 8s2.5-5 4.5-5a2.5 2.5 0 0 1 0 5"/>
+        </svg>
+        <span>Gifts</span>
+      </button>
+
+      <button class="nav-item" data-tab="tab-quiz" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 18l2-11 5.5 4.5L12 5l2.5 6.5L20 7l2 11z"/>
+          <path d="M4 21h16"/>
+        </svg>
+        <span>Quiz</span>
+      </button>
+
+      <button class="nav-item" data-tab="tab-date" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 3v9l6.5 4.5"/>
+          <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+        </svg>
+        <span>Jan 2</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL: MEMORY NOTE ==================== -->
+  <div id="memory-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="memory-modal-title">
+    <div class="modal-card">
+      <button class="modal-close-x" type="button" data-close="memory-modal" aria-label="Close">&times;</button>
+      <div id="memory-modal-art" class="memory-frame"></div>
+      <div id="memory-modal-tag" class="modal-tag">Memory 1 of 4</div>
+      <h3 id="memory-modal-title" class="modal-title"></h3>
+      <p id="memory-modal-text" class="modal-text"></p>
+      <div class="modal-actions">
+        <button id="memory-next-btn" class="btn-gold" type="button">Shake Next Note ✨</button>
+        <button class="btn-ghost" type="button" data-close="memory-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GIFT COUPON ==================== -->
+  <div id="gift-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gift-modal-title">
+    <div class="modal-card">
+      <button class="modal-close-x" type="button" data-close="gift-modal" aria-label="Close">&times;</button>
+      <div id="gift-modal-emoji" class="coupon-icon-ring">👑</div>
+      <div id="gift-modal-tag" class="modal-tag">Gift #1 Unwrapped</div>
+      <h3 id="gift-modal-title" class="modal-title"></h3>
+      <div class="coupon-ticket">
+        <p id="gift-modal-text" class="modal-text" style="margin:0"></p>
+      </div>
+      <div class="modal-actions">
+        <button id="gift-special-btn" class="btn-gold" type="button" style="display:none">Go to Date Spinner 🔥</button>
+        <button class="btn-ghost" type="button" data-close="gift-modal">Save Coupon</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DATE SPINNER RESULT ==================== -->
+  <div id="date-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="date-modal-title">
+    <div class="modal-card">
+      <button class="modal-close-x" type="button" data-close="date-modal" aria-label="Close">&times;</button>
+      <div class="coupon-icon-ring" id="date-modal-emoji">🔥</div>
+      <div class="modal-tag">Saturday, January 2, 2027</div>
+      <h3 id="date-modal-title" class="modal-title"></h3>
+      <div class="coupon-ticket">
+        <p id="date-modal-text" class="modal-text" style="margin:0"></p>
+      </div>
+      <div class="modal-actions">
+        <button id="copy-date-btn" class="btn-gold" type="button">Copy Pick for WhatsApp 💌</button>
+        <button id="spin-again-btn" class="btn-ghost" type="button">Spin Again ↻</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ================= PERSONALIZED DATA ================= */
+      const MEMORIES = [
+        {
+          id: 1,
+          icon: "🍨",
+          title: "My Sweetest Rasmalai",
+          message: "No Christmas dessert on earth comes close to how sweet you make every single day of my life.",
+          art: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="m1bg" cx="50%" cy="45%" r="65%">
+                <stop offset="0%" stop-color="#5e1b2c"/><stop offset="100%" stop-color="#1e0910"/>
+              </radialGradient>
+              <linearGradient id="bowlGold" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#9f7024"/><stop offset="50%" stop-color="#f6dfab"/><stop offset="100%" stop-color="#a87628"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="200" fill="url(#m1bg)"/>
+            <circle cx="160" cy="96" r="72" fill="#f3d896" opacity="0.1"/>
+            <g fill="#f6dfab" opacity="0.85">
+              <path d="M76 52l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+              <path d="M244 64l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2z"/>
+              <circle cx="110" cy="40" r="2"/><circle cx="212" cy="42" r="2.2"/>
+            </g>
+            <!-- Delicate golden dessert bowl -->
+            <ellipse cx="160" cy="108" rx="68" ry="18" fill="#fbf0d5"/>
+            <ellipse cx="160" cy="109" rx="58" ry="13" fill="#f7e2b2"/>
+            <!-- Rasmalai dumplings -->
+            <ellipse cx="142" cy="106" rx="18" ry="10" fill="#fffaf0"/>
+            <ellipse cx="176" cy="109" rx="18" ry="10" fill="#fff7e6"/>
+            <!-- Saffron & rose petals -->
+            <path d="M138 103q4-2 8 1M172 106q5-2 8 0" stroke="#c95b2b" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <circle cx="159" cy="102" r="3" fill="#e06f85"/><circle cx="149" cy="111" r="2" fill="#709e58"/>
+            <circle cx="182" cy="104" r="2.2" fill="#e06f85"/>
+            <!-- Bowl rim & pedestal -->
+            <path d="M92 108 Q96 154 160 156 Q224 154 228 108 Z" fill="url(#bowlGold)"/>
+            <path d="M136 154 L128 168 L192 168 L184 154 Z" fill="#9e6d22"/>
+            <rect x="118" y="166" width="84" height="7" rx="3.5" fill="url(#bowlGold)"/>
+            <text x="160" y="188" text-anchor="middle" fill="#f6dfab" font-family="Georgia,serif" font-size="11" letter-spacing="3" opacity="0.85">RASMALAI</text>
+          </svg>`
+        },
+        {
+          id: 2,
+          icon: "👑",
+          title: "The Drama Queen & Her Biggest Fan",
+          message: "Even when my Ladorani gets mad over the tiniest things, manana-ing you is still my favorite job.",
+          art: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="m2bg" cx="50%" cy="45%" r="65%">
+                <stop offset="0%" stop-color="#224c3d"/><stop offset="100%" stop-color="#0f231c"/>
+              </radialGradient>
+              <linearGradient id="crnGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff0c4"/><stop offset="50%" stop-color="#dfb361"/><stop offset="100%" stop-color="#a27323"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="200" fill="url(#m2bg)"/>
+            <circle cx="160" cy="96" r="68" fill="#dfb361" opacity="0.12"/>
+            <!-- Royal tilted crown -->
+            <g transform="translate(160, 88) rotate(-6)">
+              <path d="M-54 22 L-46 -26 L-18 -2 L0 -38 L18 -2 L46 -26 L54 22 Z" fill="url(#crnGold)" stroke="#fff4d6" stroke-width="2"/>
+              <rect x="-54" y="18" width="108" height="14" rx="5" fill="#c9953c" stroke="#fff4d6" stroke-width="1.5"/>
+              <circle cx="-46" cy="-28" r="5" fill="#f6dfab"/>
+              <circle cx="0" cy="-40" r="6" fill="#e06f85" stroke="#fff4d6" stroke-width="1.5"/>
+              <circle cx="46" cy="-28" r="5" fill="#f6dfab"/>
+              <circle cx="-22" cy="25" r="3" fill="#e06f85"/>
+              <circle cx="0" cy="25" r="3.5" fill="#fff3d2"/>
+              <circle cx="22" cy="25" r="3" fill="#e06f85"/>
+            </g>
+            <!-- Cute playful hearts -->
+            <path d="M98 138 c-4-6-13-4-13 2 0 6 13 13 13 13s13-7 13-13c0-6-9-8-13-2z" fill="#e38c9a"/>
+            <path d="M226 126 c-3-5-10-3-10 2 0 5 10 10 10 10s10-5 10-10c0-5-7-7-10-2z" fill="#f3d896"/>
+            <text x="160" y="182" text-anchor="middle" fill="#f6dfab" font-family="Georgia,serif" font-size="11" letter-spacing="3" opacity="0.88">LADORANI</text>
+          </svg>`
+        },
+        {
+          id: 3,
+          icon: "🌙",
+          title: "Official Bubu Appreciation",
+          message: "Every late-night talk, random laugh, and stolen glance with you feels like magic.",
+          art: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="m3bg" cx="50%" cy="35%" r="70%">
+                <stop offset="0%" stop-color="#3a1932"/><stop offset="100%" stop-color="#140914"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="200" fill="url(#m3bg)"/>
+            <!-- Starry arcs & constellation -->
+            <g fill="#fdf0c8">
+              <circle cx="62" cy="48" r="2"/><circle cx="94" cy="78" r="1.4"/>
+              <circle cx="242" cy="52" r="2.2"/><circle cx="268" cy="88" r="1.5"/>
+              <circle cx="198" cy="40" r="1.6"/><circle cx="122" cy="46" r="1.5"/>
+              <circle cx="84" cy="116" r="1.4"/><circle cx="232" cy="122" r="1.4"/>
+            </g>
+            <!-- Soft crescent moon -->
+            <circle cx="160" cy="72" r="38" fill="#f6dfab" opacity="0.16"/>
+            <circle cx="160" cy="72" r="24" fill="#fff0c6"/>
+            <circle cx="170" cy="66" r="21" fill="#291224"/>
+            <!-- Two cozy warm mugs clinking -->
+            <g transform="translate(116, 114)">
+              <rect x="0" y="10" width="32" height="32" rx="6" fill="#9c263e" stroke="#f6dfab" stroke-width="1.6"/>
+              <path d="M0 18h-6a6 6 0 0 0 0 12h6" fill="none" stroke="#f6dfab" stroke-width="2.5"/>
+              <rect x="52" y="10" width="32" height="32" rx="6" fill="#1e5341" stroke="#f6dfab" stroke-width="1.6"/>
+              <path d="M84 18h6a6 6 0 0 1 0 12h-6" fill="none" stroke="#f6dfab" stroke-width="2.5"/>
+              <path d="M42 2 c-3-4-9-3-9 1 0 4 9 9 9 9s9-5 9-9c0-4-6-5-9-1z" fill="#e87a8f"/>
+            </g>
+            <text x="160" y="182" text-anchor="middle" fill="#f6dfab" font-family="Georgia,serif" font-size="11" letter-spacing="3" opacity="0.88">MY BUBU</text>
+          </svg>`
+        },
+        {
+          id: 4,
+          icon: "🔥",
+          title: "Counting Down to Jan 2, 2027",
+          message: "Christmas is cute, Bubu, but wait till you see what I have planned for us on January 2nd...",
+          art: `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="m4bg" cx="50%" cy="50%" r="65%">
+                <stop offset="0%" stop-color="#6b1a2a"/><stop offset="100%" stop-color="#1b060b"/>
+              </radialGradient>
+              <linearGradient id="ticketGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f9e6b8"/><stop offset="50%" stop-color="#d8a74e"/><stop offset="100%" stop-color="#9c6c1e"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="200" fill="url(#m4bg)"/>
+            <circle cx="160" cy="96" r="80" fill="#e88a4a" opacity="0.14"/>
+            <!-- Golden Save-the-Date Ticket -->
+            <g transform="translate(52, 42)">
+              <rect width="216" height="112" rx="14" fill="url(#ticketGold)"/>
+              <rect x="7" y="7" width="202" height="98" rx="9" fill="#2b0a12" stroke="#f6dfab" stroke-width="1.2" stroke-dasharray="5 3"/>
+              <text x="108" y="34" text-anchor="middle" fill="#dfb361" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="2.5">SATURDAY</text>
+              <text x="108" y="70" text-anchor="middle" fill="#fff2d6" font-family="Georgia,serif" font-size="30" font-weight="700">JAN 2, 2027</text>
+              <text x="108" y="92" text-anchor="middle" fill="#e89ba6" font-family="Georgia,serif" font-size="12" font-style="italic">No holding back. Just us.</text>
+            </g>
+            <!-- Sparks -->
+            <g fill="#ffcf7a">
+              <circle cx="40" cy="56" r="2.2"/><circle cx="282" cy="142" r="2.5"/>
+              <circle cx="276" cy="54" r="1.8"/><circle cx="48" cy="150" r="1.9"/>
+            </g>
+          </svg>`
+        }
+      ];
+
+      const GIFTS = [
+        {
+          id: 1,
+          label: "Gift #1",
+          emoji: "👑",
+          title: "Instant Manana Pass 👑",
+          description: "Valid whenever Ladorani gets ruthna-fied. Zero arguments, unlimited pampering, and instant apologies.",
+          box: "#821d32",
+          ribbon: "#f3d896",
+          ribbonDeep: "#b1802c"
+        },
+        {
+          id: 2,
+          label: "Gift #2",
+          emoji: "🍨",
+          title: "Midnight Craving Run 🍨",
+          description: "Actual Rasmalai (or whatever you crave at midnight) delivered straight to you, no questions asked.",
+          box: "#1c4d3b",
+          ribbon: "#f5e3c2",
+          ribbonDeep: "#b99d73"
+        },
+        {
+          id: 3,
+          label: "Gift #3",
+          emoji: "📵",
+          title: "100% Phone-Free Evening 📵",
+          description: "All eyes, hands, and attention strictly on Bubu for an entire evening.",
+          box: "#571628",
+          ribbon: "#e8b48c",
+          ribbonDeep: "#a36d4a"
+        },
+        {
+          id: 4,
+          label: "Gift #4",
+          emoji: "🎶",
+          title: "VIP Outfit & Playlist Control 🎶",
+          description: "You pick the song, you pick the vibe, and I'm your personal chauffeur for the night.",
+          box: "#163b33",
+          ribbon: "#e8c474",
+          ribbonDeep: "#a67b2a"
+        },
+        {
+          id: 5,
+          label: "Gift #5",
+          emoji: "💋",
+          title: "Unlimited Forehead & Neck Kisses 💋",
+          description: "Redeemable anytime, anywhere—especially when you least expect it.",
+          box: "#781d2e",
+          ribbon: "#f1b5bf",
+          ribbonDeep: "#b56976"
+        },
+        {
+          id: 6,
+          label: "Gift #6",
+          emoji: "🔥",
+          title: "Golden Ticket: Jan 2, 2027 🔥",
+          description: "A bold, uninterrupted, rules-off date night dedicated entirely to us. Spin the wheel to see what awaits!",
+          box: "#8f621c",
+          ribbon: "#fff0c8",
+          ribbonDeep: "#b38331",
+          special: true
+        }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          question: "Who is officially the cutest, most spoiled Ladorani in the world?",
+          options: [
+            "Bubu, obviously",
+            "My Rasmalai",
+            "The girl reading this right now",
+            "All of the above (100% facts)"
+          ],
+          correctIndex: 3,
+          reaction: "Correct! Zero competition. 👑",
+          hint: "Cute guess, Bubu — try picking the ultimate truth 😉"
+        },
+        {
+          question: "What happens when Bubu gets slightly mad?",
+          options: [
+            "She looks even cuter",
+            "I immediately have to pamper her",
+            "She pretends she isn’t smiling inside",
+            "All three at the exact same time"
+          ],
+          correctIndex: 3,
+          reaction: "Caught red-handed, Ladorani! 😂❤️",
+          hint: "True! But there's an even more accurate option..."
+        },
+        {
+          question: "What is the official dress code for our January 2, 2027 date?",
+          options: [
+            "Something dangerously good",
+            "Whatever makes my jaw drop",
+            "Bold, confident & unforgettable",
+            "Surprise me (I won’t survive)"
+          ],
+          correctIndex: 1,
+          reaction: "Consider me warned. 🔥",
+          hint: "Oh, I'm obsessed with that too — hint: option B makes me forget how to breathe 🔥"
+        }
+      ];
+
+      const DATE_OPTIONS = [
+        {
+          lines: ["Blindfold", "Tasting"],
+          emoji: "🍷",
+          label: "Candlelit Blindfold Tasting 🍷",
+          detail: "Jan 2, 2027: A private candlelit dinner where I feed you blindfolded—sweet, spicy, and full of surprises.",
+          color: "#6b182a"
+        },
+        {
+          lines: ["Late-Night", "Drive"],
+          emoji: "🚗",
+          label: "Late-Night Drive & Stargazing 🚗✨",
+          detail: "Jan 2, 2027: Windows down, slow music up, a secluded viewpoint, and zero rush to go back.",
+          color: "#194334"
+        },
+        {
+          lines: ["Truth, Dare", "& Drinks"],
+          emoji: "🎲",
+          label: "Truth, Dare & Drinks Night 🎲🔥",
+          detail: "Jan 2, 2027: Custom spicy Truth-or-Dare cards made just for us—no skipping allowed.",
+          color: "#521222"
+        },
+        {
+          lines: ["Private", "Staycation"],
+          emoji: "🕯️",
+          label: "Private Staycation Vibe 🕯️🛏️",
+          detail: "Jan 2, 2027: Dim lights, warm music, massages, and an uninterrupted night just for Bubu.",
+          color: "#225341"
+        },
+        {
+          lines: ["Steal-Glances", "Dinner"],
+          emoji: "💃",
+          label: "Dress-Up & Steal-Glances Dinner 💃🥂",
+          detail: "Jan 2, 2027: Both dressed to kill, flirting across the table like it's our very first date.",
+          color: "#7a1d30"
+        },
+        {
+          lines: ["Midnight", "Slow Dance"],
+          emoji: "🎶",
+          label: "Midnight Slow Dance & Chill 🎶💋",
+          detail: "Jan 2, 2027: Just us, low lights, slow dancing in the room, and seeing where the night takes us.",
+          color: "#5e4118"
+        }
+      ];
+
+      /* ================= SAFE STORAGE ================= */
+      const STORAGE_KEY_GIFTS = "bubu_xmas_opened_gifts_v1";
+      const STORAGE_KEY_DATE = "bubu_xmas_jan2_pick_v1";
+
+      function safeReadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+      function safeWriteJSON(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+      }
+
+      /* ================= WEB AUDIO CHIME ENGINE ================= */
+      class ChimeAudio {
+        constructor() {
+          this.ctx = null;
+          this.enabled = true;
+        }
+        ensureCtx() {
+          if (!this.enabled) return null;
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            this.ctx = new AC();
+          }
+          if (this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        }
+        playTone(freq, delay = 0, duration = 0.48, vol = 0.06, type = "sine") {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        }
+        bellShimmer() {
+          [1046.5, 1318.5, 1568, 2093, 1760].forEach((f, i) => {
+            this.playTone(f, i * 0.065, 0.72, 0.045, "triangle");
+          });
+        }
+        giftUnwrap() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            this.playTone(f, i * 0.055, 0.55, 0.055, "sine");
+          });
+          this.playTone(1567.98, 0.24, 0.85, 0.04, "triangle");
+        }
+        quizCorrect() {
+          this.playTone(659.25, 0, 0.28, 0.055, "triangle");
+          this.playTone(987.77, 0.09, 0.45, 0.055, "triangle");
+        }
+        quizHint() {
+          this.playTone(349.23, 0, 0.18, 0.038, "sine");
+          this.playTone(311.13, 0.1, 0.22, 0.035, "sine");
+        }
+        celebrate() {
+          [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.5].forEach((f, i) => {
+            this.playTone(f, i * 0.07, 0.9, 0.05, "triangle");
+          });
+        }
+        wheelTick() {
+          this.playTone(920, 0, 0.045, 0.028, "triangle");
+        }
+        tap() {
+          this.playTone(740, 0, 0.12, 0.025, "sine");
+        }
+      }
+
+      const audio = new ChimeAudio();
+
+      /* ================= TOAST ================= */
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      /* ================= MODALS ================= */
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("show");
+      }
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("show");
+      }
+      document.querySelectorAll("[data-close]").forEach(btn => {
+        btn.addEventListener("click", () => closeModal(btn.dataset.close));
+      });
+      document.querySelectorAll(".modal-backdrop").forEach(bd => {
+        bd.addEventListener("click", e => {
+          if (e.target === bd) bd.classList.remove("show");
+        });
+      });
+
+      /* ================= SOUND TOGGLE ================= */
+      const soundBtn = document.getElementById("sound-toggle");
+      const soundIconOn = document.getElementById("sound-icon-on");
+      const soundIconOff = document.getElementById("sound-icon-off");
+      const soundLabel = document.getElementById("sound-label");
+
+      soundBtn.addEventListener("click", () => {
+        audio.enabled = !audio.enabled;
+        soundBtn.classList.toggle("muted", !audio.enabled);
+        soundBtn.setAttribute("aria-pressed", String(audio.enabled));
+        soundIconOn.style.display = audio.enabled ? "" : "none";
+        soundIconOff.style.display = audio.enabled ? "none" : "";
+        soundLabel.textContent = audio.enabled ? "Chimes On" : "Muted";
+        if (audio.enabled) audio.tap();
+      });
+
+      /* ================= COUNTDOWN TO JAN 2, 2027 ================= */
+      function updateCountdown() {
+        const chip = document.getElementById("jan2-countdown");
+        const now = new Date();
+        const target = new Date(2027, 0, 2, 0, 0, 0);
+        const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diffDays = Math.round((target - startOfToday) / 86400000);
+        if (diffDays > 1) {
+          chip.textContent = `⏳ ${diffDays} days until our Jan 2, 2027 date 🔥`;
+        } else if (diffDays === 1) {
+          chip.textContent = "⏳ Tomorrow night is Jan 2, 2027! 🔥";
+        } else if (diffDays === 0) {
+          chip.textContent = "🔥 It's Today — Happy Jan 2, 2027, Bubu!";
+        } else {
+          chip.textContent = "✨ Bubu & Me · Forever & Always";
+        }
+      }
+      updateCountdown();
+
+      /* ================= TAB NAVIGATION ================= */
+      const navItems = document.querySelectorAll(".nav-item");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+
+      function switchTab(tabId) {
+        navItems.forEach(item => {
+          item.classList.toggle("active", item.dataset.tab === tabId);
+        });
+        tabPanels.forEach(panel => {
+          panel.classList.toggle("active", panel.id === tabId);
+        });
+        audio.tap();
+        if (tabId === "tab-date") {
+          requestAnimationFrame(drawWheel);
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      navItems.forEach(item => {
+        item.addEventListener("click", () => switchTab(item.dataset.tab));
+      });
+
+      /* ================= AMBIENT SNOW CANVAS ================= */
+      const snowCanvas = document.getElementById("snow-canvas");
+      const snowCtx = snowCanvas.getContext("2d");
+      let snowFlakes = [];
+      let snowW = 0, snowH = 0;
+
+      function resizeSnow() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        snowW = window.innerWidth;
+        snowH = window.innerHeight;
+        snowCanvas.width = snowW * dpr;
+        snowCanvas.height = snowH * dpr;
+        snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (snowFlakes.length === 0) {
+          const count = Math.min(68, Math.max(36, Math.floor(snowW / 12)));
+          snowFlakes = Array.from({ length: count }, () => ({
+            x: Math.random() * snowW,
+            y: Math.random() * snowH,
+            r: 0.9 + Math.random() * 2.4,
+            vy: 0.4 + Math.random() * 1.1,
+            vx: -0.25 + Math.random() * 0.5,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.25 + Math.random() * 0.6
+          }));
+        }
+      }
+      resizeSnow();
+      window.addEventListener("resize", resizeSnow);
+
+      /* ================= CONFETTI CANVAS ================= */
+      const confettiCanvas = document.getElementById("confetti-canvas");
+      const confettiCtx = confettiCanvas.getContext("2d");
+      let confettiPieces = [];
+      let confettiRunning = false;
+
+      function resizeConfetti() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        confettiCanvas.width = window.innerWidth * dpr;
+        confettiCanvas.height = window.innerHeight * dpr;
+        confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeConfetti();
+      window.addEventListener("resize", resizeConfetti);
+
+      function launchConfetti(count = 75) {
+        const colors = ["#f6dfab", "#dfb361", "#e36b80", "#fbf2e1", "#3a8f6f", "#f0a96c"];
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        for (let i = 0; i < count; i++) {
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.3;
+          const speed = 5 + Math.random() * 8.5;
+          confettiPieces.push({
+            x: w * (0.25 + Math.random() * 0.5),
+            y: h * 0.58,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            w: 5 + Math.random() * 6,
+            h: 4 + Math.random() * 5,
+            color: colors[i % colors.length],
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.28,
+            life: 1
+          });
+        }
+        if (!confettiRunning) {
+          confettiRunning = true;
+          requestAnimationFrame(stepConfetti);
+        }
+      }
+
+      function stepConfetti() {
+        confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        confettiPieces = confettiPieces.filter(p => p.life > 0.02 && p.y < window.innerHeight + 30);
+        for (const p of confettiPieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.22;
+          p.vx *= 0.985;
+          p.rot += p.vrot;
+          p.life -= 0.011;
+          confettiCtx.save();
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate(p.rot);
+          confettiCtx.globalAlpha = Math.max(0, p.life);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          confettiCtx.restore();
+        }
+        if (confettiPieces.length > 0) {
+          requestAnimationFrame(stepConfetti);
+        } else {
+          confettiRunning = false;
+        }
+      }
+
+      /* ================= TAB 1: SNOW GLOBE PHYSICS & NOTES ================= */
+      const globeSnowCanvas = document.getElementById("globe-snow-canvas");
+      const gCtx = globeSnowCanvas.getContext("2d");
+      let globeFlakes = [];
+      let globeTurbulence = 0;
+      const GS_SIZE = 280;
+      globeSnowCanvas.width = GS_SIZE;
+      globeSnowCanvas.height = GS_SIZE;
+
+      for (let i = 0; i < 66; i++) {
+        globeFlakes.push({
+          x: Math.random() * GS_SIZE,
+          y: Math.random() * GS_SIZE,
+          r: 1.0 + Math.random() * 2.5,
+          vy: 0.45 + Math.random() * 0.9,
+          vx: (Math.random() - 0.5) * 0.4,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.45 + Math.random() * 0.55
+        });
+      }
+
+      function animateSnow() {
+        // Ambient background snow
+        snowCtx.clearRect(0, 0, snowW, snowH);
+        for (const f of snowFlakes) {
+          f.phase += 0.015;
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.phase) * 0.3;
+          if (f.y > snowH + 8) { f.y = -6; f.x = Math.random() * snowW; }
+          if (f.x < -8) f.x = snowW + 6;
+          if (f.x > snowW + 8) f.x = -6;
+          snowCtx.beginPath();
+          snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          snowCtx.fillStyle = `rgba(255, 246, 228, ${f.alpha})`;
+          snowCtx.fill();
+        }
+
+        // Inside-globe swirling snow
+        gCtx.clearRect(0, 0, GS_SIZE, GS_SIZE);
+        globeTurbulence *= 0.972;
+        const speedBoost = 1 + globeTurbulence * 6.5;
+        for (const gf of globeFlakes) {
+          gf.phase += 0.025 + globeTurbulence * 0.14;
+          const swirlX = Math.cos(gf.phase) * (0.4 + globeTurbulence * 3.8);
+          gf.x += gf.vx + swirlX;
+          gf.y += gf.vy * speedBoost + Math.sin(gf.phase * 1.4) * globeTurbulence * 2.6;
+          if (gf.y > GS_SIZE + 4) { gf.y = -4; gf.x = Math.random() * GS_SIZE; }
+          if (gf.x < -4) gf.x = GS_SIZE + 4;
+          if (gf.x > GS_SIZE + 4) gf.x = -4;
+          gCtx.beginPath();
+          gCtx.arc(gf.x, gf.y, gf.r, 0, Math.PI * 2);
+          gCtx.fillStyle = `rgba(255, 250, 238, ${Math.min(1, gf.alpha + globeTurbulence * 0.25)})`;
+          gCtx.fill();
+        }
+
+        requestAnimationFrame(animateSnow);
+      }
+      requestAnimationFrame(animateSnow);
+
+      let currentMemoryIdx = 0;
+      let isShaking = false;
+      const snowGlobeEl = document.getElementById("snow-globe");
+      const shakeBtn = document.getElementById("shake-btn");
+      const memoryDotsEl = document.getElementById("memory-dots");
+      const quickNoteCard = document.getElementById("quick-note-card");
+
+      function renderMemoryMeta() {
+        const mem = MEMORIES[currentMemoryIdx];
+        document.getElementById("preview-icon").textContent = mem.icon;
+        document.getElementById("preview-label").textContent = `Note ${currentMemoryIdx + 1} of ${MEMORIES.length} · Tap to read`;
+        document.getElementById("preview-title").textContent = mem.title;
+        memoryDotsEl.innerHTML = MEMORIES.map((m, i) =>
+          `<button type="button" class="memory-dot ${i === currentMemoryIdx ? "active" : ""}" data-mem="${i}" aria-label="View note ${i + 1}"></button>`
+        ).join("");
+        memoryDotsEl.querySelectorAll(".memory-dot").forEach(dot => {
+          dot.addEventListener("click", () => {
+            currentMemoryIdx = Number(dot.dataset.mem);
+            renderMemoryMeta();
+            triggerShakeAndShow(false);
+          });
+        });
+      }
+
+      function showMemoryModal(idx) {
+        const mem = MEMORIES[idx];
+        document.getElementById("memory-modal-art").innerHTML = mem.art;
+        document.getElementById("memory-modal-tag").textContent = `Memory ${idx + 1} of ${MEMORIES.length} · For Bubu`;
+        document.getElementById("memory-modal-title").textContent = mem.title;
+        document.getElementById("memory-modal-text").textContent = mem.message;
+        openModal("memory-modal");
+      }
+
+      function triggerShakeAndShow(advance = true) {
+        if (isShaking) return;
+        isShaking = true;
+        if (advance) {
+          currentMemoryIdx = (currentMemoryIdx + 1) % MEMORIES.length;
+        }
+        renderMemoryMeta();
+        globeTurbulence = 1.45;
+        snowGlobeEl.classList.remove("shaking");
+        void snowGlobeEl.offsetWidth;
+        snowGlobeEl.classList.add("shaking");
+        audio.bellShimmer();
+
+        setTimeout(() => {
+          isShaking = false;
+          showMemoryModal(currentMemoryIdx);
+        }, 420);
+      }
+
+      // First tap shows note 1 cleanly, subsequent taps cycle
+      let firstGlobeTap = true;
+      function handleGlobeAction() {
+        if (firstGlobeTap) {
+          firstGlobeTap = false;
+          triggerShakeAndShow(false);
+        } else {
+          triggerShakeAndShow(true);
+        }
+      }
+
+      snowGlobeEl.addEventListener("click", handleGlobeAction);
+      snowGlobeEl.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleGlobeAction(); }
+      });
+      shakeBtn.addEventListener("click", handleGlobeAction);
+      quickNoteCard.addEventListener("click", () => showMemoryModal(currentMemoryIdx));
+      quickNoteCard.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showMemoryModal(currentMemoryIdx); }
+      });
+      document.getElementById("memory-next-btn").addEventListener("click", () => {
+        firstGlobeTap = false;
+        closeModal("memory-modal");
+        setTimeout(() => triggerShakeAndShow(true), 120);
+      });
+
+      renderMemoryMeta();
+
+      /* ================= TAB 2: GIFTS ================= */
+      let openedGiftIds = safeReadJSON(STORAGE_KEY_GIFTS, []);
+      if (!Array.isArray(openedGiftIds)) openedGiftIds = [];
+
+      const giftsGrid = document.getElementById("gifts-grid");
+      const giftProgressText = document.getElementById("gift-progress-text");
+      const giftProgressPct = document.getElementById("gift-progress-pct");
+      const giftProgressFill = document.getElementById("gift-progress-fill");
+      const giftsBadge = document.getElementById("gifts-badge");
+      const rewrapWrap = document.getElementById("rewrap-wrap");
+
+      function updateGiftProgress() {
+        const count = openedGiftIds.length;
+        const pct = Math.round((count / GIFTS.length) * 100);
+        giftProgressText.textContent = `${count} of ${GIFTS.length} unwrapped`;
+        giftProgressPct.textContent = `${pct}%`;
+        giftProgressFill.style.width = `${pct}%`;
+        const remaining = GIFTS.length - count;
+        giftsBadge.textContent = String(remaining);
+        giftsBadge.classList.toggle("hidden", remaining === 0);
+        rewrapWrap.style.display = count > 0 ? "block" : "none";
+      }
+
+      function renderGifts() {
+        giftsGrid.innerHTML = GIFTS.map(g => {
+          const isOpen = openedGiftIds.includes(g.id);
+          return `
+            <button type="button" class="gift-card ${isOpen ? "opened" : ""} ${g.special ? "golden-card" : ""}" data-gift-id="${g.id}" aria-label="${g.label}${isOpen ? ": " + g.title : ", tap to unwrap"}">
+              <span class="gift-badge">✓</span>
+              <div class="gift-box" style="--box-color:${g.box}; --ribbon-color:${g.ribbon}; --ribbon-deep:${g.ribbonDeep};">
+                <div class="gift-bow"></div>
+                <div class="gift-box-lid"></div>
+                <div class="gift-box-body"></div>
+              </div>
+              <div class="gift-opened-emoji">${g.emoji}</div>
+              <div class="gift-label">${g.label}</div>
+              <div class="gift-status">${isOpen ? g.title.replace(/\s*\S+$/, "") : "Tap to unwrap"}</div>
+            </button>
+          `;
+        }).join("");
+
+        giftsGrid.querySelectorAll(".gift-card").forEach(card => {
+          card.addEventListener("click", () => {
+            const id = Number(card.dataset.giftId);
+            const gift = GIFTS.find(x => x.id === id);
+            if (!gift) return;
+            const wasOpen = openedGiftIds.includes(id);
+
+            if (!wasOpen) {
+              card.classList.add("unwrapping");
+              audio.giftUnwrap();
+              openedGiftIds.push(id);
+              safeWriteJSON(STORAGE_KEY_GIFTS, openedGiftIds);
+              setTimeout(() => {
+                card.classList.remove("unwrapping");
+                card.classList.add("opened");
+                card.querySelector(".gift-status").textContent = gift.title.replace(/\s*\S+$/, "");
+                updateGiftProgress();
+                showGiftModal(gift);
+                if (gift.special || openedGiftIds.length === GIFTS.length) {
+                  launchConfetti(60);
+                }
+              }, 380);
+            } else {
+              audio.tap();
+              showGiftModal(gift);
+            }
+          });
+        });
+
+        updateGiftProgress();
+      }
+
+      function showGiftModal(gift) {
+        document.getElementById("gift-modal-emoji").textContent = gift.emoji;
+        document.getElementById("gift-modal-tag").textContent = `${gift.label} Unwrapped`;
+        document.getElementById("gift-modal-title").textContent = gift.title;
+        document.getElementById("gift-modal-text").textContent = gift.description;
+        const specBtn = document.getElementById("gift-special-btn");
+        specBtn.style.display = gift.special ? "inline-flex" : "none";
+        openModal("gift-modal");
+      }
+
+      document.getElementById("gift-special-btn").addEventListener("click", () => {
+        closeModal("gift-modal");
+        switchTab("tab-date");
+      });
+
+      document.getElementById("rewrap-btn").addEventListener("click", () => {
+        openedGiftIds = [];
+        safeWriteJSON(STORAGE_KEY_GIFTS, openedGiftIds);
+        renderGifts();
+        audio.tap();
+        showToast("All 6 gifts freshly re-wrapped 🎁");
+      });
+
+      renderGifts();
+
+      /* ================= TAB 3: NICE LIST QUIZ ================= */
+      let quizIdx = 0;
+      let quizAnswered = false;
+      const quizCard = document.getElementById("quiz-card");
+      const quizStepsEl = document.getElementById("quiz-steps");
+      const quizCounterEl = document.getElementById("quiz-counter");
+      const quizQuestionEl = document.getElementById("quiz-question");
+      const quizOptionsEl = document.getElementById("quiz-options");
+      const quizFeedbackEl = document.getElementById("quiz-feedback");
+      const quizNextWrap = document.getElementById("quiz-next-wrap");
+      const quizNextBtn = document.getElementById("quiz-next-btn");
+      const certWrap = document.getElementById("certificate-wrap");
+
+      function renderQuiz() {
+        quizAnswered = false;
+        quizCard.style.display = "block";
+        certWrap.classList.remove("show");
+
+        const q = QUIZ_QUESTIONS[quizIdx];
+        quizStepsEl.innerHTML = QUIZ_QUESTIONS.map((_, i) => {
+          const cls = i < quizIdx ? "done" : i === quizIdx ? "active" : "";
+          return `<span class="quiz-step-pill ${cls}"></span>`;
+        }).join("");
+
+        quizCounterEl.textContent = `Question ${quizIdx + 1} of ${QUIZ_QUESTIONS.length}`;
+        quizQuestionEl.textContent = q.question;
+        quizFeedbackEl.className = "quiz-feedback";
+        quizFeedbackEl.textContent = "";
+        quizNextWrap.classList.remove("show");
+        quizNextBtn.textContent = quizIdx === QUIZ_QUESTIONS.length - 1
+          ? "Claim My Certificate 👑"
+          : "Next Question →";
+
+        const letters = ["A", "B", "C", "D"];
+        quizOptionsEl.innerHTML = q.options.map((opt, i) => `
+          <button type="button" class="quiz-opt" data-opt="${i}">
+            <span class="quiz-opt-letter">${letters[i]}</span>
+            <span>${opt}</span>
+          </button>
+        `).join("");
+
+        quizOptionsEl.querySelectorAll(".quiz-opt").forEach(btn => {
+          btn.addEventListener("click", () => handleQuizPick(btn, Number(btn.dataset.opt), q));
+        });
+      }
+
+      function handleQuizPick(btn, idx, q) {
+        if (quizAnswered) return;
+        if (idx === q.correctIndex) {
+          quizAnswered = true;
+          btn.classList.add("correct");
+          quizOptionsEl.querySelectorAll(".quiz-opt").forEach(b => b.disabled = true);
+          quizFeedbackEl.className = "quiz-feedback show good";
+          quizFeedbackEl.textContent = q.reaction;
+          quizNextWrap.classList.add("show");
+          audio.quizCorrect();
+        } else {
+          btn.classList.remove("tease");
+          void btn.offsetWidth;
+          btn.classList.add("tease");
+          quizFeedbackEl.className = "quiz-feedback show hint";
+          quizFeedbackEl.textContent = q.hint;
+          audio.quizHint();
+        }
+      }
+
+      quizNextBtn.addEventListener("click", () => {
+        if (quizIdx < QUIZ_QUESTIONS.length - 1) {
+          quizIdx++;
+          renderQuiz();
+        } else {
+          quizCard.style.display = "none";
+          certWrap.classList.add("show");
+          audio.celebrate();
+          launchConfetti(95);
+        }
+      });
+
+      document.getElementById("quiz-retake-btn").addEventListener("click", () => {
+        quizIdx = 0;
+        renderQuiz();
+        audio.tap();
+      });
+
+      document.getElementById("cert-to-spinner").addEventListener("click", () => {
+        switchTab("tab-date");
+      });
+
+      renderQuiz();
+
+      /* ================= TAB 4: DATE SPINNER WHEEL ================= */
+      const wheelCanvas = document.getElementById("wheel-canvas");
+      const wCtx = wheelCanvas.getContext("2d");
+      const wheelPointer = document.getElementById("wheel-pointer");
+      const wheelCenterBtn = document.getElementById("wheel-center-btn");
+      const spinBtn = document.getElementById("spin-btn");
+      const lockedCard = document.getElementById("locked-pick-card");
+
+      let wheelAngle = 0;
+      let isSpinning = false;
+      let lastTickIndex = -1;
+      let currentWinner = safeReadJSON(STORAGE_KEY_DATE, null);
+
+      function renderLockedPick() {
+        if (!currentWinner) return;
+        document.getElementById("locked-pick-title").textContent = currentWinner.label;
+        document.getElementById("locked-pick-desc").textContent = currentWinner.detail;
+        lockedCard.classList.add("show");
+      }
+
+      function drawWheel() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const displaySize = wheelCanvas.clientWidth || 320;
+        if (wheelCanvas.width !== Math.round(displaySize * dpr) || wheelCanvas.height !== Math.round(displaySize * dpr)) {
+          wheelCanvas.width = Math.round(displaySize * dpr);
+          wheelCanvas.height = Math.round(displaySize * dpr);
+        }
+        const s = displaySize;
+        const cx = s / 2;
+        const cy = s / 2;
+        const outerR = s / 2 - 4;
+        const wheelR = outerR - 14;
+        const num = DATE_OPTIONS.length;
+        const slice = (Math.PI * 2) / num;
+
+        wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        wCtx.clearRect(0, 0, s, s);
+
+        // Outer antique gold bezel
+        const bezelGrad = wCtx.createLinearGradient(0, 0, s, s);
+        bezelGrad.addColorStop(0, "#f6dfab");
+        bezelGrad.addColorStop(0.5, "#be8c32");
+        bezelGrad.addColorStop(1, "#6d4812");
+        wCtx.beginPath();
+        wCtx.arc(cx, cy, outerR, 0, Math.PI * 2);
+        wCtx.fillStyle = bezelGrad;
+        wCtx.fill();
+
+        // Inner dark ring
+        wCtx.beginPath();
+        wCtx.arc(cx, cy, wheelR + 3, 0, Math.PI * 2);
+        wCtx.fillStyle = "#2b0a12";
+        wCtx.fill();
+
+        // Slices
+        wCtx.save();
+        wCtx.translate(cx, cy);
+        wCtx.rotate(wheelAngle);
+
+        DATE_OPTIONS.forEach((opt, i) => {
+          const start = i * slice;
+          const end = start + slice;
+
+          wCtx.beginPath();
+          wCtx.moveTo(0, 0);
+          wCtx.arc(0, 0, wheelR, start, end);
+          wCtx.closePath();
+          wCtx.fillStyle = opt.color;
+          wCtx.fill();
+
+          // Subtle inner wedge gradient sheen
+          const wedgeGrad = wCtx.createRadialGradient(0, 0, wheelR * 0.22, 0, 0, wheelR);
+          wedgeGrad.addColorStop(0, "rgba(0,0,0,0.22)");
+          wedgeGrad.addColorStop(0.7, "rgba(255,244,214,0.04)");
+          wedgeGrad.addColorStop(1, "rgba(255,244,214,0.12)");
+          wCtx.fillStyle = wedgeGrad;
+          wCtx.fill();
+
+          wCtx.lineWidth = 1.6;
+          wCtx.strokeStyle = "rgba(246, 223, 171, 0.55)";
+          wCtx.stroke();
+
+          // Two-line crisp label + emoji comfortably clear of center SPIN button
+          wCtx.save();
+          wCtx.rotate(start + slice / 2);
+          wCtx.textAlign = "right";
+          wCtx.textBaseline = "middle";
+          wCtx.fillStyle = "#fbf2e1";
+          wCtx.shadowColor = "rgba(0,0,0,0.72)";
+          wCtx.shadowBlur = 4;
+
+          const emojiSize = Math.max(15, Math.min(18, s * 0.052));
+          wCtx.font = `${emojiSize}px sans-serif`;
+          wCtx.fillText(opt.emoji, wheelR - 18, 0);
+
+          const fontSize = Math.max(10.5, Math.min(12.2, s * 0.035));
+          wCtx.font = `700 ${fontSize}px "Avenir Next", system-ui, sans-serif`;
+          const textX = wheelR - 18 - emojiSize - 5;
+          wCtx.fillText(opt.lines[0], textX, -fontSize * 0.62, wheelR * 0.42);
+          wCtx.fillText(opt.lines[1], textX, fontSize * 0.62, wheelR * 0.42);
+          wCtx.restore();
+        });
+
+        wCtx.restore();
+
+        // Decorative marquee lights on outer bezel
+        const bulbs = 18;
+        const pulsePhase = Math.floor(Date.now() / (isSpinning ? 120 : 480));
+        for (let b = 0; b < bulbs; b++) {
+          const a = (b / bulbs) * Math.PI * 2;
+          const bx = cx + Math.cos(a) * (outerR - 7);
+          const by = cy + Math.sin(a) * (outerR - 7);
+          const lit = (b + pulsePhase) % 2 === 0;
+          wCtx.beginPath();
+          wCtx.arc(bx, by, lit ? 3.2 : 2.3, 0, Math.PI * 2);
+          wCtx.fillStyle = lit ? "#fff6d6" : "rgba(92, 58, 16, 0.72)";
+          wCtx.fill();
+        }
+      }
+
+      // Gentle ambient marquee twinkle on Date tab
+      setInterval(() => {
+        if (!isSpinning && document.getElementById("tab-date").classList.contains("active")) {
+          drawWheel();
+        }
+      }, 480);
+
+      function getSegmentAtPointer(angle) {
+        const num = DATE_OPTIONS.length;
+        const slice = (Math.PI * 2) / num;
+        // Pointer is at top (-PI/2)
+        const rel = ((-Math.PI / 2 - angle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        return Math.floor(rel / slice) % num;
+      }
+
+      function spinWheel() {
+        if (isSpinning) return;
+        isSpinning = true;
+        wheelCenterBtn.disabled = true;
+        spinBtn.disabled = true;
+
+        const startAngle = wheelAngle;
+        const num = DATE_OPTIONS.length;
+        const targetIdx = Math.floor(Math.random() * num);
+        const slice = (Math.PI * 2) / num;
+        const fullSpins = 6 + Math.floor(Math.random() * 2);
+        // Land comfortably inside targetIdx wedge
+        const innerOffset = (0.18 + Math.random() * 0.64) * slice;
+        const targetAngleBase = -Math.PI / 2 - (targetIdx * slice + innerOffset);
+        let delta = (targetAngleBase - startAngle) % (Math.PI * 2);
+        if (delta < 0) delta += Math.PI * 2;
+        const totalDelta = fullSpins * Math.PI * 2 + delta;
+
+        const duration = 4300;
+        const startTime = performance.now();
+        lastTickIndex = getSegmentAtPointer(wheelAngle);
+
+        function tick(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          // Smooth quintic ease-out
+          const eased = 1 - Math.pow(1 - t, 4.4);
+          wheelAngle = startAngle + totalDelta * eased;
+
+          const curIdx = getSegmentAtPointer(wheelAngle);
+          if (curIdx !== lastTickIndex) {
+            lastTickIndex = curIdx;
+            audio.wheelTick();
+            wheelPointer.classList.add("tick");
+            setTimeout(() => wheelPointer.classList.remove("tick"), 70);
+          }
+
+          drawWheel();
+
+          if (t < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            isSpinning = false;
+            wheelCenterBtn.disabled = false;
+            spinBtn.disabled = false;
+            const winIdx = getSegmentAtPointer(wheelAngle);
+            currentWinner = DATE_OPTIONS[winIdx];
+            safeWriteJSON(STORAGE_KEY_DATE, currentWinner);
+            renderLockedPick();
+            audio.celebrate();
+            launchConfetti(90);
+
+            setTimeout(() => {
+              document.getElementById("date-modal-emoji").textContent = currentWinner.emoji;
+              document.getElementById("date-modal-title").textContent = currentWinner.label;
+              document.getElementById("date-modal-text").textContent = currentWinner.detail;
+              openModal("date-modal");
+            }, 340);
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      wheelCenterBtn.addEventListener("click", spinWheel);
+      spinBtn.addEventListener("click", spinWheel);
+
+      document.getElementById("spin-again-btn").addEventListener("click", () => {
+        closeModal("date-modal");
+        setTimeout(spinWheel, 160);
+      });
+
+      document.getElementById("copy-date-btn").addEventListener("click", async () => {
+        if (!currentWinner) return;
+        const text = `Bubu spun the wheel for Saturday, Jan 2, 2027 and got: ${currentWinner.label} — "${currentWinner.detail}" No backing out now! 🔥`;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast("Copied! Paste it on WhatsApp 💌");
+        } catch {
+          showToast("Screenshot this date card to send! 💌");
+        }
+      });
+
+      renderLockedPick();
+      drawWheel();
+      window.addEventListener("resize", () => {
+        if (document.getElementById("tab-date").classList.contains("active")) drawWheel();
+      });
+    })();
+  </script>
+</body>
+</html>
